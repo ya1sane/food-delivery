@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: delivery }
+    volumes: ["./migrations:/docker-entrypoint-initdb.d"]
+    healthcheck: { test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "app"], interval: 3s, retries: 20 }
+  app:
+    build: .
+    environment: { DATABASE_URL: "postgres://app:app@db/delivery", JWT_SECRET: local-only-secret }
+    ports: ["3000:3000"]
+    depends_on: { db: { condition: service_healthy } }
