@@ -1,0 +1,9 @@
+openapi: 3.1.0
+info: { title: Food delivery, version: 1.0.0 }
+paths: {}
+components:
+  schemas:
+    Session: { type: object, required: [token, role], properties: { token: {type: string}, role: {type: string, enum: [customer, courier, restaurant, admin]} } }
+    Dish: { type: object, required: [id, restaurantId, name, priceCents], properties: { id: {type: integer}, restaurantId: {type: integer}, name: {type: string}, priceCents: {type: integer} } }
+    Order: { type: object, required: [id, status, createdAt], properties: { id: {type: integer}, status: {type: string, enum: [new, cooking, ready, taken, delivered, cancelled]}, createdAt: {type: string} } }
+    ReportRow: { type: object, required: [id, name, orders, revenueCents], properties: { id: {type: integer}, name: {type: string}, orders: {type: integer}, revenueCents: {type: integer} } }
